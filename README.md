@@ -10,7 +10,7 @@ Everything runs in the visitor's browser. What they type is not sent anywhere.
 
 | File | What it is |
 |---|---|
-| `index.html`, `style.css`, `demo.js` | The page. No framework and no build step. |
+| `index.html`, `style.css`, `demo.js`, `icon.svg` | The page, in TrainLocal's colours. No framework and no build step. |
 | `sample-customer-messages.trainlocal.json` | The trained model, 13 KB. It holds no example sentences. |
 | `trainlocal-loader.js` | TrainLocal's loader script, as downloaded. |
 | `base-model/` | A copy of the ready-made language model the trained model builds on (BGE small, about 35 MB). |
