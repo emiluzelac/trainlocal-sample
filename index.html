@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sort a customer message · TrainLocal sample</title>
+  <meta name="description" content="A model trained in TrainLocal, running on a plain web page. Type a customer message and it is sorted as a complaint, praise or a question, in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Sort a customer message</h1>
+      <p>
+        Type something a customer might write. A small model trained in
+        <a href="https://trainlocal.app">TrainLocal</a> files it as a complaint, praise or a question.
+        It runs in this browser tab; what you type is not sent anywhere.
+      </p>
+    </header>
+
+    <form id="sort-form" class="desk">
+      <label for="message">Customer message</label>
+      <textarea id="message" name="message" rows="3" maxlength="500" required
+        placeholder="My order arrived two weeks late and nobody replied to my emails."></textarea>
+
+      <div class="actions">
+        <button type="submit" id="sort-button" disabled>Loading the model…</button>
+        <p id="status" role="status">Getting the model ready. The first visit downloads about 35 MB.</p>
+      </div>
+      <progress id="load-progress" aria-label="Model download" max="1"></progress>
+
+      <div class="tryouts">
+        <span id="tryouts-label">Or try one of these:</span>
+        <ul aria-labelledby="tryouts-label">
+          <li><button type="button" data-try>The box was crushed and two plates were broken.</button></li>
+          <li><button type="button" data-try>Your support team sorted it out in five minutes, thank you!</button></li>
+          <li><button type="button" data-try>Can I pay by bank transfer?</button></li>
+          <li><button type="button" data-try>What is the tallest mountain in Europe?</button></li>
+        </ul>
+      </div>
+    </form>
+
+    <section class="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title">Answer</h2>
+      <div id="answer" aria-live="polite">
+        <p class="quiet">The answer appears here, with how sure the model is about each category.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="trays-title">
+      <h2 id="trays-title">Sorted so far</h2>
+      <p class="quiet">Each message you sort lands in its tray. Reloading the page empties them.</p>
+      <div class="trays">
+        <article class="tray" data-tray="Complaint"><h3>Complaint <span class="count">0</span></h3><ul></ul></article>
+        <article class="tray" data-tray="Praise"><h3>Praise <span class="count">0</span></h3><ul></ul></article>
+        <article class="tray" data-tray="Question"><h3>Question <span class="count">0</span></h3><ul></ul></article>
+        <article class="tray" data-tray="none"><h3>None of these <span class="count">0</span></h3><ul></ul></article>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How this page was made</h2>
+      <ol>
+        <li>
+          <h3>Train</h3>
+          <p>
+            In <a href="https://trainlocal.app">TrainLocal</a>, the built-in sample was opened: three categories with
+            twelve example sentences each. Training took a few seconds, in the browser.
+          </p>
+        </li>
+        <li>
+          <h3>Download</h3>
+          <p>
+            The Export step gave a folder: the trained model (13 KB), a loader script, and a copy of the
+            ready-made language model it builds on. Those files are in this site as they came.
+          </p>
+        </li>
+        <li>
+          <h3>Use</h3>
+          <p>Three lines put the model on a page:</p>
+<pre><code>import { loadModel } from './trainlocal-loader.js';
+const model = await loadModel('./sample-customer-messages.trainlocal.json', { baseModelPath: './base-model/' });
+const result = await model.classify('Can I pay by bank transfer?');</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Good to know</h2>
+      <dl>
+        <div>
+          <dt>What it was taught</dt>
+          <dd>36 short sentences. It is a sample, so expect it to be wrong now and then, most often on praise and complaints that share words.</dd>
+        </div>
+        <div>
+          <dt>“None of these”</dt>
+          <dd>A message unlike anything it was taught, or one it cannot decide on, gets no category rather than a guess.</dd>
+        </div>
+        <div>
+          <dt>What this page contacts</dt>
+          <dd>This site, for the model files, and cdn.jsdelivr.net, for the open-source library that runs the model. Nothing you type leaves the tab.</dd>
+        </div>
+        <div>
+          <dt>Make your own</dt>
+          <dd>The whole page is in a <a href="https://github.com/emiluzelac/trainlocal-sample">public repository</a>. Swap in a model you trained and change the tray names.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>A sample for <a href="https://trainlocal.app">TrainLocal</a>. Code under the MIT licence.</p>
+  </footer>
+</body>
+</html>
